@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 30% 12%;
+    --foreground: 40 30% 96%;
+
+    --card: 220 25% 16%;
+    --card-foreground: 40 30% 96%;
+
+    --popover: 220 25% 16%;
+    --popover-foreground: 40 30% 96%;
+
+    --primary: 0 72% 51%;
+    --primary-foreground: 40 30% 98%;
+
+    --secondary: 142 40% 35%;
+    --secondary-foreground: 40 30% 98%;
+
+    --muted: 220 20% 22%;
+    --muted-foreground: 220 10% 65%;
+
+    --accent: 38 92% 50%;
+    --accent-foreground: 220 30% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 25%;
+    --input: 220 20% 25%;
+    --ring: 0 72% 51%;
+
+    --radius: 0.75rem;
+
+    /* Custom Christmas colors */
+    --christmas-red: 0 72% 51%;
+    --christmas-green: 142 40% 35%;
+    --christmas-gold: 38 92% 50%;
+    --christmas-snow: 210 40% 98%;
+    --christmas-night: 220 30% 8%;
+
+    /* Fonts */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 220 30% 12%;
+    --foreground: 40 30% 96%;
+    --card: 220 25% 16%;
+    --card-foreground: 40 30% 96%;
+    --popover: 220 25% 16%;
+    --popover-foreground: 40 30% 96%;
+    --primary: 0 72% 51%;
+    --primary-foreground: 40 30% 98%;
+    --secondary: 142 40% 35%;
+    --secondary-foreground: 40 30% 98%;
+    --muted: 220 20% 22%;
+    --muted-foreground: 220 10% 65%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 220 30% 10%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 20% 25%;
+    --input: 220 20% 25%;
+    --ring: 0 72% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--christmas-gold)) 0%, hsl(var(--christmas-red)) 100%);
+  }
+
+  .card-glow {
+    box-shadow: 0 0 40px -10px hsl(var(--christmas-gold) / 0.3);
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 ease-out;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px -10px hsl(var(--christmas-gold) / 0.4);
+  }
+}
+
+/* Snowfall animation */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(100px) rotate(360deg);
+    opacity: 0.3;
+  }
+}
+
+@keyframes snowfall-reverse {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(-100px) rotate(-360deg);
+    opacity: 0.3;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--christmas-gold) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px hsl(var(--christmas-gold) / 0.6);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.snowflake {
+  position: fixed;
+  top: -10vh;
+  color: hsl(var(--christmas-snow));
+  font-size: 1rem;
+  pointer-events: none;
+  z-index: 1;
+  animation: snowfall linear infinite;
+  text-shadow: 0 0 5px hsl(var(--christmas-snow) / 0.8);
+}
+
+.snowflake:nth-child(odd) {
+  animation-name: snowfall-reverse;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.shimmer-text {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--christmas-gold)) 0%,
+    hsl(var(--foreground)) 25%,
+    hsl(var(--christmas-gold)) 50%,
+    hsl(var(--foreground)) 75%,
+    hsl(var(--christmas-gold)) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
